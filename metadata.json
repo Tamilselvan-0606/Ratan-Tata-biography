@@ -1,0 +1,6 @@
+{
+  "name": "Ratan Tata Biography",
+  "description": "A premium biography website dedicated to the life, career, and legacy of Ratan Tata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

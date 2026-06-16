@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Playfair Display", ui-serif, Georgia, serif;
+  --font-display: "Playfair Display", serif;
+  --font-editorial: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-gold-50: #fdf5ff;
+  --color-gold-100: #f5daff;
+  --color-gold-200: #ffd166;
+  --color-gold-300: #ffcc33;
+  --color-gold-400: #ffcc33;
+  --color-gold-500: #ffcc33;
+  /* primary accent color changed from blue to gold #ffcc33 */
+  --color-gold-600: #cc9924;
+  --color-gold-700: #99731b;
+  --color-gold-800: #664d12;
+  --color-gold-900: #332609;
+
+  --color-navy-50: #fafafa;
+  --color-navy-100: #f5f5f5;
+  --color-navy-200: #ffd166;
+  --color-navy-300: #ffcc33;
+  --color-navy-400: #a3a3a3;
+  --color-navy-500: #ffcc33;
+  --color-navy-600: #e5e5e5;
+  /* Light grey for subtitles/descriptions */
+  --color-navy-700: #fafafa;
+  /* Extremely light cream for general text */
+  --color-navy-800: #ffffff;
+  /* Pure white for headings/labels */
+  --color-navy-900: #1a1a1a;
+  /* Extra deep dark-grey card background */
+  --color-navy-950: #410852;
+  /* Main background #410852 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #410852 !important;
+    color: #FDF7FF !important;
+    overflow-x: hidden;
+  }
+
+  /* Heading typography overrides for classical editorial layout */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans) !important;
+    font-weight: 500 !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Ensure navbar transitions look premium */
+header {
+  background-color: rgba(39, 39, 39, 0.85) !important;
+  border-bottom: 1px solid rgba(255, 204, 51, 0.2) !important;
+  backdrop-filter: blur(12px);
+}
+
+header *,
+header button,
+header span,
+header a {
+  color: #FDF7FF !important;
+}
+
+header button:hover {
+  background-color: rgba(255, 204, 51, 0.1) !important;
+}
+
+header span.text-gold-500,
+header .text-gold-500,
+header .text-gold-400 {
+  color: #ffcc33 !important;
+}
+
+/* Custom Scrollbar styled for the deep wood & gold theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #410852;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffcc33;
+  border: 2px solid #410852;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffe399;
+}
+
+/* Global card rendering to force #1a1a1a card base with gorgeous gold accent borders */
+.rounded-2xl,
+.rounded-3xl,
+.rounded-xl {
+  background-color: #1a1a1a !important;
+  color: #FDF7FF;
+  border: 1px solid rgba(255, 204, 51, 0.2) !important;
+  box-shadow: 0 12px 30px -15px rgba(0, 0, 0, 0.6);
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Magnifying scale floating animations on hovered cards */
+.rounded-2xl:hover,
+.rounded-3xl:hover,
+.rounded-xl:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 24px 45px -15px rgba(0, 0, 0, 0.82);
+  border-color: #ffcc33 !important;
+}
+
+/* Give headings inside cards a pristine white color by default */
+.rounded-2xl h1,
+.rounded-2xl h2,
+.rounded-2xl h3,
+.rounded-2xl h4,
+.rounded-2xl h5,
+.rounded-3xl h1,
+.rounded-3xl h2,
+.rounded-3xl h3,
+.rounded-3xl h4,
+.rounded-3xl h5,
+.rounded-xl h1,
+.rounded-xl h2,
+.rounded-xl h3,
+.rounded-xl h4,
+.rounded-xl h5 {
+  color: #ffffff;
+}
+
+/* Input fields overrides inside deep gray forms */
+input,
+textarea,
+select {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 204, 51, 0.25) !important;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #ffcc33 !important;
+  box-shadow: 0 0 0 3px rgba(255, 204, 51, 0.2) !important;
+}
+
+/* Custom highlight element styling */
+.text-gold-500,
+.text-gold-400,
+.text-gold-300 {
+  color: #ffcc33 !important;
+}
+
+/* Buttons style overrides for consistent royal theme */
+button.bg-navy-950,
+button.bg-gold-500,
+a.bg-navy-950 {
+  background-color: #ffcc33 !important;
+  color: #410852 !important;
+  font-weight: bold !important;
+  border: 1px solid #ffcc33 !important;
+  transition: all 0.3s ease !important;
+}
+
+button.bg-navy-950:hover,
+button.bg-gold-500:hover,
+a.bg-navy-950:hover {
+  background-color: #e6b82c !important;
+  color: #410852 !important;
+  transform: translateY(-2px);
+}
+
+/* Quote/Hero customized card border glow action */
+#custom-quote-card,
+#btn-explore-bio,
+#btn-explore-career {
+  border: 1px solid rgba(255, 204, 51, 0.4) !important;
+}
+
+/* Force sections to render the new gorgeous `#410852` background */
+section,
+main {
+  background-color: #410852 !important;
+  color: #FDF7FF !important;
+}
+
+/* Exception: Section banner headers that look outstanding in deep charcoal `#1a1a1a` */
+.bg-navy-950,
+.py-24.bg-navy-950,
+.bg-[#0a0a0a],
+.bg-[#121214],
+footer {
+  background-color: #1a1a1a !important;
+  color: #FDF7FF !important;
+}
+
+.bg-navy-950 *,
+.py-24.bg-navy-950 *,
+.bg-[#0a0a0a] *,
+.bg-[#121214] *,
+footer * {
+  color: #FDF7FF !important;
+}
+
+/* Intercept and override any dark typography/neutral classes to be beautifully visible on the custom deep background (No !important to allow overrides) */
+.text-navy-950,
+.text-navy-900,
+.text-navy-800,
+.text-neutral-900,
+.text-slate-900,
+.text-zinc-900 {
+  color: #FDF7FF;
+}
+
+/* Subtitles or lighter descriptive text on dark backgrounds */
+.text-navy-600,
+.text-navy-700,
+.text-navy-450,
+.text-navy-400,
+.text-navy-300,
+.text-navy-350,
+.text-slate-500,
+.text-slate-400,
+.text-neutral-500,
+.text-neutral-400 {
+  color: #cccccc;
+}
+
+/* Extra active links on bottom footer */
+footer a:hover {
+  color: #ffcc33 !important;
+}
+
+/* Animated interactive layers */
+@keyframes continuous-float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slow-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes line-draw {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-float {
+  animation: continuous-float 5s ease-in-out infinite;
+}
+
+.animate-slow-pulse {
+  animation: slow-pulse 4s ease-in-out infinite;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 15px rgba(255, 204, 51, 0.4) !important;
+  transform: scale(1.03);
+}
